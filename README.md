@@ -115,7 +115,7 @@ To install and launch the **Kink Oscillation Detector** app, follow the steps be
    ```bash
    cd FLAI
    ```
-   *(If you downloaded the ZIP, the folder might be named `Kink-Oscillation-Detector-main` instead.)*
+   *(If you downloaded the ZIP, the folder might be named `FLAI-main` instead.)*
 
 3. **Create a new Conda environment**:
    ```bash
