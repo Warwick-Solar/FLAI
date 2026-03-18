@@ -6,7 +6,6 @@ The model assigns each flare a **Flare Anomaly Index (FLAI)** that measures how 
 
 This repository also includes a **Streamlit application** for interactive analysis of flare datasets.
 
----
 
 ## Table of Contents
 - [Overview](#overview)
@@ -18,7 +17,6 @@ This repository also includes a **Streamlit application** for interactive analys
 - [Acknowledgement](#acknowledgement)
 - [License](#license)
 
----
 
 ## Overview
 
@@ -32,7 +30,6 @@ Instead of directly classifying flares, this project uses **anomaly detection**:
 
 The strength of the anomaly is quantified by the **Flare Anomaly Index (FLAI)**.
 
----
 
 ## Method
 
@@ -64,7 +61,6 @@ where $d_{\text{thr}}$ is the threshold distance determined from the 90th percen
 
 A flare is considered more anomalous as its FLAI value increases.
 
----
 
 ## FLAI anomaly classes
 
@@ -80,7 +76,6 @@ Flares are grouped into anomaly classes according to their FLAI value:
 
 Higher values indicate stronger deviations from normal flare behaviour.
 
----
 
 ## Training dataset
 
@@ -100,8 +95,6 @@ For the anomaly detector:
 - The dataset is split into **train / validation / test sets (80/10/10)**.
 
 To improve generalisation, **white and red noise** are added dynamically during training with a noise-to-signal ratio between **0.01 and 0.2**.
-
----
 
 
 ## How to Set Up and Run the Application
