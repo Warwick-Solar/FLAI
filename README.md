@@ -10,7 +10,7 @@ This repository also includes a **Streamlit application** for interactive analys
 ## Table of Contents
 - [Overview](#overview)
 - [Method](#method)
-- [FLAI anomaly classes](#flai_anomaly_classes)
+- [FLAI anomaly classes](#FLAI_anomaly_classes)
 - [Training dataset](#training_dataset)
 - [How to Set Up and Run the Application](#how_to_set_up_and_run_the_application)
 - [Contributing](#contributing)
