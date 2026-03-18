@@ -1,1 +1,1 @@
-# Flare_Autoencoder
+# Flare anomaly index (FLAI)
