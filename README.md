@@ -18,6 +18,8 @@ This repository also includes a **Streamlit application** for interactive analys
 - [Acknowledgement](#acknowledgement)
 - [License](#license)
 
+---
+
 ## Overview
 
 Solar and stellar flares often exhibit complex temporal variability. In large observational datasets it is difficult to automatically identify events with unusual behaviour.
