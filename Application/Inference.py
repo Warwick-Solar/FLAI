@@ -4,17 +4,19 @@ import pandas as pd
 import torch
 from torch.utils.data import DataLoader
 import pytorch_lightning as pl
+from scipy.stats import genpareto
 from Model import DeepSVDDSoftBoundary
 from Dataset import FlareObsDataset
 
 
 CLASSES = ['normal', 'weak anomalies', 'moderate anomalies', 'strong anomalies', 'extreme anomalies']
-BOUNDS = [-1,0, 1, 4, 9, np.inf]
+BOUNDS = [0, 1, 2, 3, 4, np.inf]
 
 
-def mahalanobis_score(z, mu, cov_inv):
-    delta = z - mu
-    return np.sqrt(delta.T @ cov_inv @ delta)
+def anomaly_log_score(d, threshold, shape, loc, scale):
+        excess = d - threshold
+        p_tail = genpareto.sf(excess, shape, loc=loc, scale=scale)
+        return np.abs(np.log10(p_tail))
 
 
 def make_predictions(files_path, source='Kepler', smooth=False):
@@ -29,31 +31,21 @@ def make_predictions(files_path, source='Kepler', smooth=False):
         os.path.join(script_path, 'weights/weights.ckpt')
     )
 
-    mu = np.load(
-        os.path.join(script_path, 'weights/mu.npy'), 
-        mmap_mode='r'
-    )
-    
-    cov_inv = np.load(
-        os.path.join(script_path, 'weights/cov_inv.npy'), 
-        mmap_mode='r'
-    )
-    
-    threshold = np.load(
-        os.path.join(script_path, 'weights/threshold.npy'), 
-        mmap_mode='r'
-    )
 
+    shape, loc, scale, threshold = np.load(
+        os.path.join(script_path, 'weights/pareto_params.npy'),
+        mmap_mode='r'
+    )
     
+
+
     trainer = pl.Trainer(logger=False, enable_checkpointing=False)
     losses = trainer.predict(model=model, dataloaders=data_loader)
-    losses = [loss[1] for loss in losses]
+    losses = [loss[0] for loss in losses]
     losses = torch.cat(losses)
     losses = losses.detach().numpy()
 
-    losses = np.array([mahalanobis_score(z, mu, cov_inv) for z in losses])
-
-    criterion = (losses**2 - threshold**2) / threshold**2
+    criterion = anomaly_log_score(np.sqrt(losses), threshold, shape, loc, scale)
 
     classes = len(criterion) * ['None']
     # classes = np.array(classes)
@@ -63,7 +55,7 @@ def make_predictions(files_path, source='Kepler', smooth=False):
             if (crit >= left) & (crit < right):
                 classes[i] = an_class
 
-
+ 
     # Absolute paths
     abs_files = [os.path.abspath(p) for p in dataset.files]
 
