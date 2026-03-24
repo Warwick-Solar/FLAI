@@ -19,17 +19,13 @@ st.title("Flare Anomaly Index (FLAI)")
 CLASS_COLOURS = {
     "normal": "green",
     "weak anomalies": "yellow",
-    "moderate anomalies": "orange",
     "strong anomalies": "red",
-    "extreme anomalies": "purple",
 }
 
 CLASS_LABELS = {
     "normal": "🟢 normal",
     "weak anomalies": "🟡 weak anomalies",
-    "moderate anomalies": "🟠 moderate anomalies",
     "strong anomalies": "🔴 strong anomalies",
-    "extreme anomalies": "🟣 extreme anomalies",
 }
 
 # ------------------------------------------------
