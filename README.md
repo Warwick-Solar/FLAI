@@ -68,11 +68,10 @@ Flares are grouped into anomaly classes according to their FLAI value:
 
 | Class | Description        | FLAI range    |
 | ----- | ------------------ | ------------- |
-| ND    | Normal data        | −1 ≤ FLAI < 0 |
-| WA    | Weak anomalies     | 0 ≤ FLAI < 1  |
-| MA    | Moderate anomalies | 1 ≤ FLAI < 4  |
-| SA    | Strong anomalies   | 4 ≤ FLAI < 9  |
-| EA    | Extreme anomalies  | FLAI ≥ 9      |
+| ND    | Normal data        | 0.5 < FLAI ≤ 1 |
+| WA    | Weak anomalies     | 0.05 < FLAI ≤ 0.5|
+| SA    | Strong anomalies   | FLAI ≤ 0.05|
+
 
 Higher values indicate stronger deviations from normal flare behaviour.
 
