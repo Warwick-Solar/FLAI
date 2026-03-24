@@ -9,14 +9,22 @@ from Model import DeepSVDDSoftBoundary
 from Dataset import FlareObsDataset
 
 
-CLASSES = ['normal', 'weak anomalies', 'moderate anomalies', 'strong anomalies', 'extreme anomalies']
-BOUNDS = [0, 1, 2, 3, 4, np.inf]
+CLASSES = ['normal', 'weak anomalies',  'strong anomalies']
+BOUNDS = [1, 0.5, 0.05, 0.0]
+
+MODEL_PATH = {
+     "model": 'weights/weights.ckpt',
+}
+
+MODEL_PARAMS = {
+    "model": 'weights/pareto_params.npy',
+}
 
 
-def anomaly_log_score(d, threshold, shape, loc, scale):
+def anomaly_p_score(d, threshold, shape, loc, scale):
         excess = d - threshold
         p_tail = genpareto.sf(excess, shape, loc=loc, scale=scale)
-        return np.abs(np.log10(p_tail))
+        return p_tail
 
 
 def make_predictions(files_path, source='Kepler', smooth=False):
@@ -28,12 +36,12 @@ def make_predictions(files_path, source='Kepler', smooth=False):
     script_path = os.path.realpath(os.path.dirname(__file__))
     
     model = DeepSVDDSoftBoundary.load_from_checkpoint(
-        os.path.join(script_path, 'weights/weights.ckpt')
+        os.path.join(script_path, MODEL_PATH["model"])
     )
 
 
     shape, loc, scale, threshold = np.load(
-        os.path.join(script_path, 'weights/pareto_params.npy'),
+        os.path.join(script_path, MODEL_PARAMS["model"]),
         mmap_mode='r'
     )
     
@@ -45,14 +53,14 @@ def make_predictions(files_path, source='Kepler', smooth=False):
     losses = torch.cat(losses)
     losses = losses.detach().numpy()
 
-    criterion = anomaly_log_score(np.sqrt(losses), threshold, shape, loc, scale)
+    criterion = anomaly_p_score(np.sqrt(losses), threshold, shape, loc, scale)
 
     classes = len(criterion) * ['None']
     # classes = np.array(classes)
     for i in range(len(classes)):
         crit = criterion[i]
         for left, right, an_class in zip(BOUNDS[:-1], BOUNDS[1:], CLASSES):
-            if (crit >= left) & (crit < right):
+            if (crit <= left) & (crit > right):
                 classes[i] = an_class
 
  
