@@ -182,7 +182,11 @@ if st.session_state.preds is not None:
         title="Distribution of anomaly scores"
     )
 
-    hist.update_layout(template="plotly_white")
+    hist.update_layout(
+        template="plotly_white",
+        xaxis=dict(title=dict(text="FLAI")),
+        yaxis=dict(title=dict(text="Count"))
+    )
 
     st.plotly_chart(hist, use_container_width=True)
 
