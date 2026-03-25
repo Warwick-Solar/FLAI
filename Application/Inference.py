@@ -10,7 +10,7 @@ from Dataset import FlareObsDataset
 
 
 CLASSES = ['normal', 'weak anomalies',  'strong anomalies']
-BOUNDS = [1, 0.5, 0.05, 0.0]
+BOUNDS = [0, 0.5, 0.95, 1.0]
 
 MODEL_PATH = {
      "model": 'weights/weights.ckpt',
@@ -24,7 +24,7 @@ MODEL_PARAMS = {
 def anomaly_p_score(d, threshold, shape, loc, scale):
         excess = d - threshold
         p_tail = genpareto.sf(excess, shape, loc=loc, scale=scale)
-        return p_tail
+        return 1 - p_tail
 
 
 def make_predictions(files_path, source='Kepler', smooth=False):
@@ -60,7 +60,7 @@ def make_predictions(files_path, source='Kepler', smooth=False):
     for i in range(len(classes)):
         crit = criterion[i]
         for left, right, an_class in zip(BOUNDS[:-1], BOUNDS[1:], CLASSES):
-            if (crit <= left) & (crit > right):
+            if (crit >= left) & (crit < right):
                 classes[i] = an_class
 
  
