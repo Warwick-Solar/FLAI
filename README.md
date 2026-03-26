@@ -1,8 +1,8 @@
-# Flare anomaly index (FLAI)
+# Flare Anomaly Index (FLAI)
 
 A machine learning tool for detecting **anomalous flare light curves** in time-series data using a **Deep SVDD neural network**.
 
-The model assigns each flare a **Flare Anomaly Index (FLAI)** that measures how strongly a flare deviates from a learned model of *normal flare evolution*. The detector can be used to identify unusual flare events, including candidates that may contain **quasi-periodic pulsations (QPPs)** or complex flare structures.
+The model assigns each flare a **Flare Anomaly Index (FLAI)** that measures how strongly a flare deviates from a learned model of **normal flare evolution**. The detector can be used to identify unusual flare events, including candidates that may contain **quasi-periodic pulsations (QPPs)** or complex flare structures.
 
 This repository also includes a **Streamlit application** for interactive analysis of flare datasets.
 
@@ -62,7 +62,7 @@ where $d_{\text{thr}}$ is the threshold distance determined from the 90th percen
 A flare is considered more anomalous as its FLAI value increases.
 
 
-## FLAI anomaly classes
+## FLAI Anomaly Classes
 
 Flares are grouped into anomaly classes according to their FLAI value:
 
@@ -76,13 +76,13 @@ Flares are grouped into anomaly classes according to their FLAI value:
 Higher values indicate stronger deviations from normal flare behaviour.
 
 
-## Training dataset
+## Training Dataset
 
 The model is trained on a synthetic flare dataset originally developed for QPP detection.
 
 The dataset contains **90,000 synthetic flare light curves** generated using analytical flare models:
 
-- Davenport (2014)
+- Davenport et al. (2014)
 - Gryciuk et al. (2017)
 - Broomhall et al. (2019)
 
@@ -90,7 +90,7 @@ Half of the dataset contains **quasi-periodic pulsations**, while the other half
 
 For the anomaly detector:
 
-- Only **flare trends without QPPs** are used as *normal data*.
+- Only **flare trends without QPPs** are used as **normal data**.
 - The dataset is split into **train / validation / test sets (80/10/10)**.
 
 To improve generalisation, **white and red noise** are added dynamically during training with a noise-to-signal ratio between **0.01 and 0.2**.
@@ -148,7 +148,7 @@ To install and launch the **Kink Oscillation Detector** app, follow the steps be
 We welcome contributions! If you spot a bug, have a feature suggestion, or want to improve the code or documentation, feel free to open an issue or submit a pull request.
 
 ## Acknowledgements
-The work is supported by STFC Grant ST/X000915/1
+The work is supported by STFC Grant ST/X000915/1.
 
 ## License
-This project is licensed under the Apache 2.0. License - see the [LICENSE.md](./LICENSE) file for details
+This project is licensed under the Apache 2.0. License - see the [LICENSE.md](./LICENSE) file for details.
