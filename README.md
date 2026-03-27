@@ -2,7 +2,7 @@
 
 A machine learning tool for detecting **anomalous flare light curves** in time-series data. 
 
-Each flare light curve is assigned a **Flare Anomaly Index (FLAI)**, a continuous score quantifying its deviation from a learned model of **normal flare evolution**. These scores can be mapped to anomaly classes for interpretation.
+Each flare light curve is assigned a **Flare Anomaly Index (FLAI)**, a score derived from a tail probability model that quantifies its deviation from a learned model of **normal flare evolution**. These scores can be mapped to anomaly classes for interpretation.
 
 The detector may be used to identify unusual flare events, such as **quasi-periodic pulsations (QPPs)** or complex flare structures.
 
@@ -37,29 +37,25 @@ The strength of the anomaly is quantified by the **FLAI**.
 
 This model is based on **Deep Support Vector Data Description (Deep SVDD)** (Ruff et al. 2018).
 
-A **Fully Convolutional Network (FCN)** is used as a feature extractor. During training, the network learns to map normal flare light curves into a compact region of feature space.
+A **Fully Convolutional Network (FCN)** is used as a feature extractor. During training, the network learns to map normal flare light curves into a compact region of feature space. The distance $d_{\text{thr}}$ defines the radius of a **hypersphere in the learned feature space** that contains 90% of the mapped normal flare light curves from the training data.
 
-Anomaly detection is then performed by measuring the **Mahalanobis distance** ($d_M$) of a new flare in the learned feature space from the cluster of normal flare light curves. The **Mahalanobis distance** accounts for correlations between feature dimensions:
+The anomaly detector models the tail probability that a normal flare light curve is mapped to a distance greater than or equal to $d$ from the centre of this hypersphere in the learned feature space. The tail ($d > d_{\text{thr}}$) of this distribution is modelled using a **generalised Pareto distribution (GPD)**:
 
 $$
-d_M = \sqrt{(\vec{f} - \vec{\mu})^\top \Sigma^{-1} (\vec{f} - \vec{\mu})}
+P_{\text{tail}} = P(Y > y) = \left(1 + \frac{\xi y}{\beta}\right)^{-1/\xi}
 $$
 
-where:
-
-- $\vec{f}$ is the feature vector of the flare,
-- $\vec{\mu}$ is the mean vector of the training data,
-- $\Sigma$ is the covariance matrix of the training data.
+where $y = d - d_{\text{thr}}$, and $\xi$ and $\beta$ are the shape and scale parameters of the GPD.
 
 The **FLAI** is then defined as:
 
 $$
-\text{FLAI} = \frac{d_M^2 - d_{\text{thr}}^2}{d_{\text{thr}}^2}
+\text{FLAI} =
+\begin{cases}
+0, & d \le d_{\text{thr}} \\
+1 - P_{\text{tail}}. & d > d_{\text{thr}}
+\end{cases}
 $$
-
-where $d_{\text{thr}}$ is the threshold distance determined from the 90th percentile of the normal training data.
-
-A flare is considered more anomalous as its FLAI value increases.
 
 
 ## FLAI Anomaly Classes
@@ -68,9 +64,9 @@ Flares are grouped into anomaly classes according to their FLAI value:
 
 | Class | Description        | FLAI range    |
 | ----- | ------------------ | ------------- |
-| ND    | Normal data        | 0.5 < FLAI ≤ 1 |
-| WA    | Weak anomalies     | 0.05 < FLAI ≤ 0.5|
-| SA    | Strong anomalies   | FLAI ≤ 0.05|
+| ND    | Normal data        | 0.0 ≤ FLAI < 0.5 |
+| WA    | Weak anomalies     | 0.5 ≤ FLAI < 0.95|
+| SA    | Strong anomalies   | 0.95 ≤ FLAI|
 
 
 ## Training Dataset
@@ -87,7 +83,7 @@ For the anomaly detector:
 
 - Only the **45,000 flare light curves without QPPs (normal data)** from the original dataset are used.
 - These 45,000 light curves are split into **train / validation / test subsets (80/10/10)**.
-- **White and red noise** with a noise-to-signal ratio between **0.01 and 0.2** is added to flare light curves.
+- **White and red noise** with noise-to-signal ratios between **0.01 and 0.2** is added to flare light curves.
 - This noise is added dynamically during training, so that the model is exposed to new realisations at each epoch, improving generalisation.
 
 
