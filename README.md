@@ -45,7 +45,7 @@ $$
 P_{\text{tail}} = P(Y > y) = \left(1 + \frac{\xi y}{\beta}\right)^{-1/\xi}
 $$
 
-where $y = d - d_{\text{thr}}$, and $\xi$ and $\beta$ are the shape and scale parameters of the GPD.
+where $y = d - d_{\text{thr}}$, $\xi$ and $\beta$ are the shape and scale parameters of the GPD.
 
 The **FLAI** is then defined as:
 
