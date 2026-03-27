@@ -89,7 +89,7 @@ For the anomaly detector:
 
 ## How to Set Up and Run the Application
 
-To install and launch the **Kink Oscillation Detector** app, follow the steps below. These instructions assume you have **Anaconda or Miniconda (v24.1.2 or later)** installed.
+To install and launch the **FLAI** app, follow the steps below. These instructions assume you have **Anaconda or Miniconda (v24.1.2 or later)** installed.
 
 > 💡 For Windows users: Please use the **Anaconda Prompt**, not the default Command Prompt or PowerShell.
 
