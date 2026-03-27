@@ -1,10 +1,12 @@
-# Flare Anomaly Index (FLAI)
+# Flare Anomaly Index
 
-A machine learning tool for detecting **anomalous flare light curves** in time-series data using a **Deep Support Vector Data Description (Deep SVDD) neural network** (Ruff et al. 2018).
+A machine learning tool for detecting **anomalous flare light curves** in time-series data. 
 
-The model assigns each flare a **FLAI** that measures how strongly a flare deviates from a learned model of **normal flare evolution**. The detector can be used to identify unusual flare events, including candidates that may contain **quasi-periodic pulsations (QPPs)** or other complex flare structures.
+Each flare light curve is assigned a **Flare Anomaly Index (FLAI)**, a continuous score quantifying its deviation from a learned model of **normal flare evolution**. These scores can be mapped to anomaly classes for interpretation.
 
-This repository also includes a **Streamlit application** for interactive analysis of flare datasets.
+The detector may be used to identify unusual flare events, such as **quasi-periodic pulsations (QPPs)** or complex flare structures.
+
+This repository includes a **Streamlit application** for the interactive analysis of flare datasets.
 
 
 ## Table of Contents
@@ -20,26 +22,24 @@ This repository also includes a **Streamlit application** for interactive analys
 
 ## Overview
 
-Solar and stellar flares often exhibit complex temporal variability. In large observational datasets it is difficult to automatically identify events with unusual behaviour.
+Solar and stellar flares often exhibit complex temporal variability. The automatic identification of events with unusual behaviour in observational datasets is challenging, and this difficulty increases as dataset sizes continue to grow.
 
-Instead of directly classifying flares, this project uses **anomaly detection**:
+Instead of classifying flares, this project uses **anomaly detection**:
 
-1. A neural network is trained only on **normal flare profiles**
-2. The network learns the statistical structure of these light curves
-3. Flares that deviate from this distribution are flagged as **anomalies**
+1. A neural network is trained exclusively on **normal flare light curves**,
+2. The network learns the statistical structure of normal light curves,
+3. Flares that deviate from this distribution are flagged as **anomalies**.
 
 The strength of the anomaly is quantified by the **FLAI**.
 
 
 ## Method
 
-The model is based on **Deep SVDD** (Ruff et al. 2018).
+This model is based on **Deep Support Vector Data Description (Deep SVDD)** (Ruff et al. 2018).
 
 A **Fully Convolutional Network (FCN)** is used as a feature extractor. During training, the network learns to map normal flare light curves into a compact region of feature space.
 
-Anomaly detection is then performed by measuring the distance of a new flare from this normal-data cluster.
-
-To quantify deviations from the cluster, we use the **Mahalanobis distance**, d_M, which accounts for correlations between feature dimensions:
+Anomaly detection is then performed by measuring the **Mahalanobis distance** ($d_M$) of a new flare in the learned feature space from the cluster of normal flare light curves. The **Mahalanobis distance** accounts for correlations between feature dimensions:
 
 $$
 d_M = \sqrt{(\vec{f} - \vec{\mu})^\top \Sigma^{-1} (\vec{f} - \vec{\mu})}
@@ -72,24 +72,24 @@ Flares are grouped into anomaly classes according to their FLAI value:
 | WA    | Weak anomalies     | 0.05 < FLAI ≤ 0.5|
 | SA    | Strong anomalies   | FLAI ≤ 0.05|
 
+
 ## Training Dataset
 
 The model is trained on a synthetic flare dataset originally developed for QPP detection.
 
-The dataset contains **90,000 synthetic flare light curves** generated using analytical flare models:
+The original dataset contains **90,000 synthetic flare light curves** generated using the following analytical flare models:
 
-- Davenport et al. (2014)
-- Gryciuk et al. (2017)
-- Broomhall et al. (2019)
-
-Half of the dataset contains **flare trends with QPPs**, while the other half contains **flare trends without QPPs**.
+- Davenport et al. (2014), 
+- Gryciuk et al. (2017), 
+- Broomhall et al. (2019).
 
 For the anomaly detector:
 
-- Only **flare trends without QPPs**, deemed to represent **normal data**, are used.
-- This half of the dataset is split into **train / validation / test subsets (80/10/10)**.
-- **White and red noise** with a noise-to signal ratio between **0.01 and 0.2** is superimposed on flare profiles.
-- This noise is added dynamically during training, such that the model sees new data at each epoch, to improve generalisation.
+- Only the **45,000 flare light curves without QPPs (normal data)** from the original dataset are used.
+- These 45,000 light curves are split into **train / validation / test subsets (80/10/10)**.
+- **White and red noise** with a noise-to-signal ratio between **0.01 and 0.2** is added to flare light curves.
+- This noise is added dynamically during training, so that the model is exposed to new realisations at each epoch, improving generalisation.
+
 
 ## How to Set Up and Run the Application
 
@@ -136,7 +136,7 @@ To install and launch the **Kink Oscillation Detector** app, follow the steps be
    Or check the URL provided in your terminal.
 
 7. **Use the interface to detect kink oscillations**:  
-   Upload a folder containing your flare `.csv` files or select the **Test data** folder for an example dataset. Click Detect to compute the FLAI scores for all flares. You can view the flare profiles, filter flares by anomaly class, and download the results as a CSV file for further analysis.
+   Upload a folder containing your flare `.csv` files or select the **Test data** folder for an example dataset. Click Detect to compute the FLAI scores for all flares. You can view the flare light curves, filter flares by anomaly class, and download the results as a CSV file for further analysis.
 
 
 ## Contributing
