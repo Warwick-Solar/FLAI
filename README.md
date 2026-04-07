@@ -83,7 +83,7 @@ For the anomaly detector:
 
 - Only the **45,000 flare light curves without QPPs (normal data)** from the original dataset are used.
 - These 45,000 light curves are split into **train / validation / test subsets (80/10/10)**.
-- **White and red noise** with noise-to-signal ratios between **0.01 and 0.2** is added to flare light curves.
+- **White and red noise** with noise-to-signal ratios between **0.01 and 0.1** is added to flare light curves.
 - This noise is added dynamically during training, so that the model is exposed to new realisations at each epoch, improving generalisation.
 
 
