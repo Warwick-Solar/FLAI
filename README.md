@@ -1,4 +1,4 @@
-# Flare Anomaly Index
+# Flare Anomaly Index (FLAI)
 
 A machine learning tool for detecting **anomalous flare light curves** in time-series data. 
 
