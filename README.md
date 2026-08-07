@@ -139,7 +139,7 @@ To install and launch the **FLAI** app, follow the steps below. These instructio
 We welcome contributions! If you spot a bug, have a feature suggestion, or want to improve the code or documentation, feel free to open an issue or submit a pull request.
 
 ## Acknowledgements
-The work is supported by STFC Grant ST/X000915/1.
+The work is supported by STFC Grant ST/X000915/1 and Latvian Science Council Grant lzp-2024/1-0023.
 
 ## License
 This project is licensed under the Apache 2.0. License - see the [LICENSE.md](./LICENSE) file for details.
